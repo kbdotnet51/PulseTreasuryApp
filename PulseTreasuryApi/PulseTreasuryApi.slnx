@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="PulseTreasury.Domain/PulseTreasury.Domain.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/PulseTreasury.Domain/PulseTreasury.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PulseTreasury.Domain.UnitTests/PulseTreasury.Domain.UnitTests.csproj" />
+  </Folder>
 </Solution>
