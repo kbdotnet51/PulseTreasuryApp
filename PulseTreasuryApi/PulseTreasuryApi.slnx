@@ -1,1 +1,3 @@
-<Solution />
+<Solution>
+  <Project Path="PulseTreasury.Domain/PulseTreasury.Domain.csproj" />
+</Solution>
