@@ -17,17 +17,26 @@ namespace PulseTreasury.Domain.ValueObjects
             {
                 throw new DomainException("La devise doit être un code ISO sur 3 lettres (ex. EUR, USD, MAD).");
             }
+
             Amount = decimal.Round(amount, 2, MidpointRounding.AwayFromZero);
             Currency = currency.Trim().ToUpperInvariant();
-
         }
-        public Money Zero(string currency) => new Money(0m, currency);
+
+        public static Money Zero(string currency) => new(0m, currency);
+
+        public bool IsZero() => Amount == 0m;
+        public bool IsPositive() => Amount > 0m;
+        public bool IsNegative() => Amount < 0m;
 
         public bool IsSameCurrency(Money other)
         {
             ArgumentNullException.ThrowIfNull(other);
             return Currency == other.Currency;
         }
+
+        public bool HasCurrency(string currency) =>
+            !string.IsNullOrWhiteSpace(currency) &&
+            Currency == currency.Trim().ToUpperInvariant();
 
         public Money Add(Money other)
         {
@@ -39,6 +48,24 @@ namespace PulseTreasury.Domain.ValueObjects
         {
             EnsureSameCurrency(other);
             return new Money(Amount - other.Amount, Currency);
+        }
+
+        public bool IsGreaterThan(Money other)
+        {
+            EnsureSameCurrency(other);
+            return Amount > other.Amount;
+        }
+
+        public bool IsGreaterThanOrEqual(Money other)
+        {
+            EnsureSameCurrency(other);
+            return Amount >= other.Amount;
+        }
+
+        public bool IsLessThan(Money other)
+        {
+            EnsureSameCurrency(other);
+            return Amount < other.Amount;
         }
 
         private void EnsureSameCurrency(Money other)

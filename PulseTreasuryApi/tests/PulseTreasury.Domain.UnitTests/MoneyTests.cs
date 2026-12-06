@@ -57,4 +57,60 @@ public sealed class MoneyTests
 
         Assert.Throws<DomainException>(() => eur.Add(usd));
     }
+
+    [Fact]
+    public void SignHelpers_ShouldReflectAmountSign()
+    {
+        var zero = new Money(0m, "EUR");
+        var positive = new Money(10m, "EUR");
+        var negative = new Money(-10m, "EUR");
+
+        Assert.True(zero.IsZero());
+        Assert.False(zero.IsPositive());
+        Assert.False(zero.IsNegative());
+
+        Assert.True(positive.IsPositive());
+        Assert.False(positive.IsZero());
+
+        Assert.True(negative.IsNegative());
+        Assert.False(negative.IsZero());
+    }
+
+    [Fact]
+    public void HasCurrency_ShouldMatchNormalizedCurrencyCode()
+    {
+        var money = new Money(50m, "eur");
+
+        Assert.True(money.HasCurrency("EUR"));
+        Assert.True(money.HasCurrency(" eur "));
+        Assert.False(money.HasCurrency("USD"));
+    }
+
+    [Fact]
+    public void Comparisons_ShouldCompareAmountsWhenCurrenciesMatch()
+    {
+        var smaller = new Money(100m, "EUR");
+        var equal = new Money(100m, "EUR");
+        var larger = new Money(200m, "EUR");
+
+        Assert.True(larger.IsGreaterThan(smaller));
+        Assert.False(smaller.IsGreaterThan(larger));
+
+        Assert.True(equal.IsGreaterThanOrEqual(smaller));
+        Assert.True(larger.IsGreaterThanOrEqual(smaller));
+
+        Assert.True(smaller.IsLessThan(larger));
+        Assert.False(larger.IsLessThan(smaller));
+    }
+
+    [Fact]
+    public void Comparisons_ShouldThrowDomainException_WhenCurrenciesDiffer()
+    {
+        var eur = new Money(100m, "EUR");
+        var usd = new Money(100m, "USD");
+
+        Assert.Throws<DomainException>(() => eur.IsGreaterThan(usd));
+        Assert.Throws<DomainException>(() => eur.IsGreaterThanOrEqual(usd));
+        Assert.Throws<DomainException>(() => eur.IsLessThan(usd));
+    }
 }
