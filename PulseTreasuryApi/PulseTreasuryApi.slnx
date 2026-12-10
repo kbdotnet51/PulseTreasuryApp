@@ -6,4 +6,5 @@
   <Folder Name="/tests/">
     <Project Path="tests/PulseTreasury.Domain.UnitTests/PulseTreasury.Domain.UnitTests.csproj" />
   </Folder>
+  <Project Path="tests/PulseTreasury.Application.Tests/PulseTreasury.Application.Tests.csproj" Id="b64f11ba-9097-48fb-accb-a0f78b16cb00" />
 </Solution>
