@@ -1,12 +1,11 @@
 ﻿using PulseTreasury.Application.Accounts.Abstractions;
 using PulseTreasury.Application.Accounts.DTOs;
-using PulseTreasury.Application.Accounts.Queries.GetAccountById;
 
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace PulseTreasury.Application.Accounts.Queries
+namespace PulseTreasury.Application.Accounts.Queries.GetAccountById
 {
     public sealed class GetAccountByIdQueryHandler
     {
