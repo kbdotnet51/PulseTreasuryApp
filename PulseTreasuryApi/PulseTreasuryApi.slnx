@@ -1,10 +1,11 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="PulseTreasury.Application/PulseTreasury.Application.csproj" Id="d060a012-97a3-4084-985a-1bf4a53b6cad" />
+    <Project Path="src/PulseTreasury.Application/PulseTreasury.Application.csproj" />
     <Project Path="src/PulseTreasury.Domain/PulseTreasury.Domain.csproj" />
+    <Project Path="src/PulseTreasury.Infrastructure/PulseTreasury.Infrastructure.csproj" Id="02bbdada-8889-4a5f-88a1-67b04a68d130" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/PulseTreasury.Application.Tests/PulseTreasury.Application.Tests.csproj" />
     <Project Path="tests/PulseTreasury.Domain.UnitTests/PulseTreasury.Domain.UnitTests.csproj" />
   </Folder>
-  <Project Path="tests/PulseTreasury.Application.Tests/PulseTreasury.Application.Tests.csproj" Id="b64f11ba-9097-48fb-accb-a0f78b16cb00" />
 </Solution>

@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\PulseTreasury.Application\PulseTreasury.Application.csproj" />
+    <ProjectReference Include="..\..\src\PulseTreasury.Application\PulseTreasury.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

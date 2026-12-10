@@ -18,6 +18,8 @@ namespace PulseTreasury.Domain.Entities
         public string Reference { get; }
         public string? Note { get; }
 
+        private TreasuryTransaction() { }
+
         public TreasuryTransaction(
             Guid id,
             DateTime occurredAtUtc,

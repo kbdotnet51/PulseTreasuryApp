@@ -19,6 +19,8 @@ namespace PulseTreasury.Domain.Entities
         public Money DailyTransferLimit { get; private set; }
         public IReadOnlyCollection<TreasuryTransaction> Transactions => _transactions.AsReadOnly();
 
+        private TreasuryAccount() { }
+
         public TreasuryAccount(
             Guid id,
             string name,
