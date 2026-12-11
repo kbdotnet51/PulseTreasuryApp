@@ -1,0 +1,6 @@
+@PulseTreasury.Api_HostAddress = http://localhost:5277
+
+GET {{PulseTreasury.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
