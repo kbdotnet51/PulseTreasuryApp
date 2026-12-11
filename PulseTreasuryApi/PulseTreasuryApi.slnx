@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/PulseTreasury.Api/PulseTreasury.Api.csproj" Id="d9c4797f-93b5-4452-9f5d-506dd75ecf04" />
     <Project Path="src/PulseTreasury.Application/PulseTreasury.Application.csproj" />
     <Project Path="src/PulseTreasury.Domain/PulseTreasury.Domain.csproj" />
     <Project Path="src/PulseTreasury.Infrastructure/PulseTreasury.Infrastructure.csproj" Id="02bbdada-8889-4a5f-88a1-67b04a68d130" />
