@@ -4,6 +4,7 @@ using PulseTreasury.Domain.ValueObjects;
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 
 namespace PulseTreasury.Domain.Entities
@@ -13,7 +14,7 @@ namespace PulseTreasury.Domain.Entities
         private readonly List<TreasuryTransaction> _transactions = [];
 
         public Guid Id { get; }
-        public string Name { get; }
+        public string Name { get; private set; }
         public string Currency { get; }
         public Money Balance { get; private set; }
         public Money DailyTransferLimit { get; private set; }
@@ -73,6 +74,16 @@ namespace PulseTreasury.Domain.Entities
             Currency = normalizedCurrency;
             Balance = initialBalance;
             DailyTransferLimit = dailyTransferLimit;
+        }
+
+        public void Rename(string newName)
+        {
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                throw new DomainException("Le nouveau nom est obligatoire.");
+            }
+
+            Name = newName.Trim();
         }
 
         public void UpdateDailyTransferLimit(Money newLimit)

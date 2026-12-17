@@ -1,6 +1,55 @@
 @PulseTreasury.Api_HostAddress = http://localhost:5277
 
-GET {{PulseTreasury.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Créer un compte
 
-###
+# @name createAccountRequest
+POST {{PulseTreasury.Api_HostAddress}}/api/accounts
+Content-Type: application/json
+
+{
+    "name": "Operating CAD",
+    "currency": "CAD",
+    "initialBalance": 6666.00,
+    "dailyTransferLimit": 1256.00
+}
+
+### 2. Recuperer le compte cree
+GET {{PulseTreasury.Api_HostAddress}}/api/accounts/{{createAccountRequest.response.body.$.id}}
+
+### 3. Crediter un compte
+POST {{PulseTreasury.Api_HostAddress}}/api/accounts/{{createAccountRequest.response.body.$.id}}/credit
+Content-Type : application/json
+
+{
+    "amount": 500.00,
+    "currency": "EUR",
+    "counterparty": "Client A",
+    "reference": "Invoice #12345",
+    "note": "Payment for services rendered"
+}
+
+### 4. Débiter le compte
+POST {{PulseTreasury.Api_HostAddress}}/api/accounts/{{createAccountRequest.response.body.$.id}}/debit
+Content-Type: application/json
+
+{
+  "amount": 10.00,
+  "currency": "EUR",
+  "occurredAtUtc": "2026-12-11T12:00:00Z",
+  "counterparty": "Cloud Provider",
+  "reference": "BILL-2026-043",
+  "note": "Voyage"
+}
+
+### 5. Consulter l'historique des transactions
+GET {{PulseTreasury.Api_HostAddress}}/api/accounts/{{createAccountRequest.response.body.$.id}}/transactions
+
+### 6. Renommer le compte
+PATCH {{PulseTreasury.Api_HostAddress}}/api/accounts/{{createAccountRequest.response.body.$.id}}/rename  
+Content-Type: application/json
+
+{
+  "newName": "Operating European Account EUR"
+}
+
+

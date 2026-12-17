@@ -36,6 +36,11 @@ namespace PulseTreasury.Domain.Entities
                 throw new DomainException("L'identifiant de la transaction ne peut pas être vide.");
             }
 
+            if (occurredAtUtc == default)
+                throw new ArgumentException("La date de transaction ne peut pas être vide.", nameof(occurredAtUtc));
+
+            OccurredAtUtc = occurredAtUtc.ToUniversalTime();
+
             if (!Enum.IsDefined(type))
             {
                 throw new DomainException("Le type de transaction est invalide.");

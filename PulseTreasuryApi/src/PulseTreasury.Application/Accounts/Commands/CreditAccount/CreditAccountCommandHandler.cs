@@ -21,10 +21,10 @@ namespace PulseTreasury.Application.Accounts.Commands.CreditAccount
 
             var account = await accountRepository.GetByIdAsync(command.AccountId, cancellationToken)
                 ?? throw new KeyNotFoundException($"Compte de trésorerie introuvable : {command.AccountId}.");
-
+            var nowUtc = DateTime.UtcNow;
             var transaction = account.Credit(
                 new Money(command.Amount, command.Currency),
-                command.OccurredAtUtc,
+                nowUtc,
                 command.Counterparty,
                 command.Reference,
                 command.Note);
