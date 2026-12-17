@@ -3,6 +3,7 @@
 using PulseTreasury.Application.Accounts.Commands.CreateAccount;
 using PulseTreasury.Application.Accounts.Commands.CreditAccount;
 using PulseTreasury.Application.Accounts.Commands.DebitAccount;
+using PulseTreasury.Application.Accounts.Commands.RenameAccount;
 using PulseTreasury.Application.Accounts.Commands.TransferBetweenAccounts;
 using PulseTreasury.Application.Accounts.Commands.UpdateDailyLimit;
 using PulseTreasury.Application.Accounts.Queries.GetAccountById;
@@ -23,6 +24,7 @@ namespace PulseTreasury.Application
             services.AddScoped<DebitAccountCommandHandler>();
             services.AddScoped<UpdateDailyLimitCommandHandler>();
             services.AddScoped<TransferBetweenAccountsCommandHandler>();
+            services.AddScoped<RenameAccountCommandHandler>();
 
             services.AddScoped<GetAccountByIdQueryHandler>();
             services.AddScoped<GetAccountTransactionsQueryHandler>();

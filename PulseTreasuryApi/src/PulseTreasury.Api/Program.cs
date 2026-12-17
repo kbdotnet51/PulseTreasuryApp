@@ -1,3 +1,4 @@
+using PulseTreasury.Api.Middleware;
 using PulseTreasury.Application;
 using PulseTreasury.Infrastructure;
 
@@ -16,6 +17,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
