@@ -25,6 +25,7 @@ namespace PulseTreasury.Infrastructure
 
             services.AddScoped<ITreasuryAccountRepository, TreasuryAccountRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
 
             return services;
         }

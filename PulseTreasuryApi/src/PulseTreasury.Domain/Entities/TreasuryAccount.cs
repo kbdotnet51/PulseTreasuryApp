@@ -1,4 +1,6 @@
-﻿using PulseTreasury.Domain.Enums;
+﻿using PulseTreasury.Domain.Abstractions;
+using PulseTreasury.Domain.Enums;
+using PulseTreasury.Domain.Events;
 using PulseTreasury.Domain.Exceptions;
 using PulseTreasury.Domain.ValueObjects;
 
@@ -12,6 +14,7 @@ namespace PulseTreasury.Domain.Entities
     public sealed class TreasuryAccount
     {
         private readonly List<TreasuryTransaction> _transactions = [];
+        private readonly List<IDomainEvent> _domainEvents = [];
 
         public Guid Id { get; }
         public string Name { get; private set; }
@@ -19,6 +22,7 @@ namespace PulseTreasury.Domain.Entities
         public Money Balance { get; private set; }
         public Money DailyTransferLimit { get; private set; }
         public IReadOnlyCollection<TreasuryTransaction> Transactions => _transactions.AsReadOnly();
+        public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
         private TreasuryAccount() { }
 
@@ -184,6 +188,31 @@ namespace PulseTreasury.Domain.Entities
             {
                 throw new DomainException("Le montant du mouvement doit être strictement positif.");
             }
+        }
+
+        void AddDomainEvent(IDomainEvent domainEvent)
+        {
+            ArgumentNullException.ThrowIfNull(domainEvent);
+            _domainEvents.Add(domainEvent);
+        }
+        public void ClearDomainEvent() => _domainEvents.Clear();
+
+        public void Rename(string newName, DateTime OccuredAtUtc)
+        {
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                throw new DomainException("Le nom du compte ne peut pas être vide.");
+            }
+            var normalizedNewName = newName.Trim();
+
+            if (string.Equals(Name, normalizedNewName, StringComparison.Ordinal))
+            {
+                return;
+            }
+            var oldName = Name;
+            Name = normalizedNewName;
+
+            AddDomainEvent(new AccountRenamedEvent(Id, oldName, normalizedNewName, OccuredAtUtc));
         }
     }
 }
