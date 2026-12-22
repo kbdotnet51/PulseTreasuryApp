@@ -58,6 +58,8 @@ namespace PulseTreasury.Infrastructure.Persistence.Configurations
 
             builder.Navigation(a => a.Transactions)
                 .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+            builder.Ignore(a => a.DomainEvents);
         }
     }
 }
