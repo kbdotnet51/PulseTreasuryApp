@@ -78,17 +78,7 @@ namespace PulseTreasury.Domain.Entities
             Currency = normalizedCurrency;
             Balance = initialBalance;
             DailyTransferLimit = dailyTransferLimit;
-        }
-
-        public void Rename(string newName)
-        {
-            if (string.IsNullOrWhiteSpace(newName))
-            {
-                throw new DomainException("Le nouveau nom est obligatoire.");
-            }
-
-            Name = newName.Trim();
-        }
+        }     
 
         public void UpdateDailyTransferLimit(Money newLimit)
         {
