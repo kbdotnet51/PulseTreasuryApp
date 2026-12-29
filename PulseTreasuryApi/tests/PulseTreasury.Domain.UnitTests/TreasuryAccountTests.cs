@@ -1,5 +1,8 @@
-﻿using PulseTreasury.Domain.Entities;
+﻿using FluentAssertions;
+
+using PulseTreasury.Domain.Entities;
 using PulseTreasury.Domain.Enums;
+using PulseTreasury.Domain.Events;
 using PulseTreasury.Domain.Exceptions;
 using PulseTreasury.Domain.ValueObjects;
 
@@ -160,6 +163,66 @@ namespace PulseTreasury.Domain.UnitTests
             Assert.Throws<DomainException>(() => account.UpdateDailyTransferLimit(new Money(800m, "USD")));
             Assert.Throws<DomainException>(() => account.UpdateDailyTransferLimit(new Money(0m, "EUR")));
             Assert.Throws<DomainException>(() => account.UpdateDailyTransferLimit(new Money(-100m, "EUR")));
+        }
+
+        [Fact]
+        public void ShouldRenameAccount_And_AddAccountEvent()
+        {
+            //Arrange
+            var account = CreateValidAccount(initialBalance: 1111m, dailyLimit: 555m, currency: "MAD");
+            var occuredAtUtc = DateTime.UtcNow;
+
+            //Act
+            account.Rename(" New Account Name ", occuredAtUtc);
+
+            //Assert
+            account.Name.Should().Be("New Account Name");
+
+            var renamedEvent = account.DomainEvents
+             .Should().ContainSingle()
+             .Which.Should().BeOfType<AccountRenamedEvent>()
+             .Subject;
+            renamedEvent.Should().BeOfType<AccountRenamedEvent>();
+            renamedEvent.AccoundId.Should().Be(account.Id);
+            renamedEvent.OldName.Should().Be("Operating Account");
+            renamedEvent.NewName.Should().Be("New Account Name");
+            renamedEvent.OccuredAtUtc.Should().Be(occuredAtUtc);
+
+            account.ClearDomainEvent();
+            account.DomainEvents.Should().BeEmpty();
+        }
+
+        [Fact]
+        public void Rename_Should_Not_Add_Event_When_Name_Is_Unchanged()
+        {
+            // Arrange
+            var account = CreateValidAccount(initialBalance: 1111m, dailyLimit: 555m, currency: "MAD");
+            var occurredAt = new DateTime(2026, 12, 25, 11, 25, 0, DateTimeKind.Utc);
+
+            // Act
+            account.Rename("  Operating Account  ", occurredAt);
+
+            // Assert
+            account.Name.Should().Be("Operating Account");
+            account.DomainEvents.Should().BeEmpty();
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("   ")]
+        public void Rename_Should_Throw_DomainException_And_Not_Add_Event_When_Name_Is_Invalid(string invalidName)
+        {
+            // Arrange
+            var account = CreateValidAccount(initialBalance: 2222m, dailyLimit: 333m, currency: "SFR");
+            var occurredAt = new DateTime(2026, 12, 27, 14, 0, 0, DateTimeKind.Utc);
+
+            // Act
+            var act = () => account.Rename(invalidName, occurredAt);
+
+            // Assert
+            act.Should().Throw<DomainException>();
+            account.Name.Should().Be("Operating Account");
+            account.DomainEvents.Should().BeEmpty();
         }
     }
 }

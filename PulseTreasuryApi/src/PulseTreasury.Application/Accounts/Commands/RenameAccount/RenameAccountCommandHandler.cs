@@ -29,8 +29,8 @@ namespace PulseTreasury.Application.Accounts.Commands.RenameAccount
 
             var account = await _accountRepository.GetByIdAsync(command.id, cancellationToken)
                 ?? throw new KeyNotFoundException($"Compte de trésorerie introuvable : {command.id}.");
-
-            account.Rename(command.newName);
+            var utcNow = DateTime.UtcNow;
+            account.Rename(command.newName, utcNow);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
